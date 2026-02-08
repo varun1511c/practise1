@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineRelease - Latest Movie Releases</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- API Key Prompt -->
+    <div class="api-prompt" id="apiPrompt">
+        <div class="api-prompt-box">
+            <h2>Welcome to CineRelease</h2>
+            <p>Enter your TMDB API key to load real movie data.</p>
+            <a href="https://www.themoviedb.org/settings/api" target="_blank" class="api-link">Get a free API key here</a>
+            <input type="text" id="apiKeyInput" placeholder="Paste your TMDB API key...">
+            <button id="apiKeySubmit">Load Movies</button>
+            <p class="api-error" id="apiError"></p>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">CineRelease</div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-filter="all">All</a></li>
+                <li><a href="#" data-filter="28">Action</a></li>
+                <li><a href="#" data-filter="18">Drama</a></li>
+                <li><a href="#" data-filter="35">Comedy</a></li>
+                <li><a href="#" data-filter="27">Horror</a></li>
+                <li><a href="#" data-filter="878">Sci-Fi</a></li>
+                <li><a href="#" data-filter="16">Animation</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <div class="hero-content">
+                <p class="hero-tag" id="heroTag">This Month</p>
+                <h1>Latest Movie Releases</h1>
+                <p class="hero-subtitle">Discover the hottest films hitting theaters and streaming this month</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="movies-section">
+            <div class="section-header">
+                <h2>Now Playing</h2>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search movies...">
+                </div>
+            </div>
+            <div class="loading" id="loadingNow">Loading movies...</div>
+            <div class="movies-grid" id="moviesGrid"></div>
+            <p class="no-results" id="noResults">No movies found matching your search.</p>
+        </section>
+
+        <section class="coming-soon-section">
+            <h2>Upcoming Releases</h2>
+            <div class="loading" id="loadingUpcoming">Loading upcoming movies...</div>
+            <div class="coming-soon-list" id="comingSoonList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">CineRelease</div>
+            <p>Powered by <a href="https://www.themoviedb.org/" target="_blank" class="tmdb-link">TMDB</a> &middot; &copy; 2026 CineRelease</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="movieModal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
